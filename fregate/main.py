@@ -1,23 +1,38 @@
 from __future__ import annotations
 
+import argparse
 import os
+from pathlib import Path
 import sys
 import time
 
-from colorama import Fore, Style
-from prompt_toolkit import prompt
-from prompt_toolkit.history import FileHistory
-import requests
-
-from .cli import choose_model, render_models
+from .cli import render_models, resolve_model
 from .config import load_settings
 from .ollama_client import list_models, stream_chat, verify_server
 
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(prog="fregate")
+    parser.add_argument("legacy_api_url", nargs="?")
+    parser.add_argument("--api-url", dest="api_url")
+    parser.add_argument("--model", dest="model")
+    parser.add_argument("--config", dest="config", default="config.json")
+    return parser.parse_args(argv)
+
+
 def run(argv: list[str] | None = None) -> int:
-    args = argv if argv is not None else sys.argv[1:]
-    cli_url = args[0] if args else None
-    settings = load_settings(env=os.environ, cli_url=cli_url)
+    from colorama import Fore, Style
+    from prompt_toolkit import prompt
+    from prompt_toolkit.history import FileHistory
+    import requests
+
+    args = parse_args(argv if argv is not None else sys.argv[1:])
+    cli_url = args.api_url or args.legacy_api_url
+    settings = load_settings(
+        config_path=Path(args.config),
+        env=os.environ,
+        cli_url=cli_url,
+    )
     history = FileHistory("prompt_history.txt")
 
     try:
@@ -36,9 +51,13 @@ def run(argv: list[str] | None = None) -> int:
     )
 
     models = list_models(settings.base_url)
-    render_models(models, write_output=lambda message: print(Fore.YELLOW + message + Style.RESET_ALL))
-    chosen_model = choose_model(
+    render_models(
         models,
+        write_output=lambda message: print(Fore.YELLOW + message + Style.RESET_ALL),
+    )
+    chosen_model = resolve_model(
+        models,
+        requested_model=args.model,
         read_input=lambda message: input(Fore.CYAN + message + Style.RESET_ALL),
         write_output=lambda message: print(Fore.RED + message + Style.RESET_ALL),
     )

@@ -50,6 +50,31 @@ class ModelSelectionTests(unittest.TestCase):
         self.assertEqual(selected, "mistral")
         self.assertEqual(len(prompts), 3)
 
+    def test_resolve_model_uses_named_model_without_prompting(self):
+        from fregate.cli import resolve_model
+
+        selected = resolve_model(
+            [{"name": "tiny"}, {"name": "mistral"}],
+            requested_model="mistral",
+            read_input=lambda _: self.fail("interactive prompt should not be used"),
+            write_output=lambda _: None,
+        )
+
+        self.assertEqual(selected, "mistral")
+
+
+class ArgumentParsingTests(unittest.TestCase):
+    def test_parse_args_supports_named_flags(self):
+        from fregate.main import parse_args
+
+        args = parse_args(
+            ["--api-url", "ollama.local:11434", "--model", "mistral", "--config", "custom.json"]
+        )
+
+        self.assertEqual(args.api_url, "ollama.local:11434")
+        self.assertEqual(args.model, "mistral")
+        self.assertEqual(args.config, "custom.json")
+
 
 class EndpointTests(unittest.TestCase):
     def test_tags_url_joins_cleanly(self):
