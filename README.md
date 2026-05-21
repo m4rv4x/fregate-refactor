@@ -7,8 +7,8 @@
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/m4rv4x/fregate.git
-cd fregate
+git clone https://github.com/m4rv4x/fregate-refactor.git
+cd fregate-refactor
 
 python3 -m venv venv
 source venv/bin/activate
@@ -22,6 +22,14 @@ You can still launch the compatibility wrapper:
 
 ```bash
 python client.py
+```
+
+## 🏁 CLI usage
+
+```bash
+python -m fregate --api-url http://localhost:11434 --model mistral
+python -m fregate --config custom.json
+python -m fregate ollama.local:11434
 ```
 
 ## ⚙️ Configuration
