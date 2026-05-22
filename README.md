@@ -54,11 +54,14 @@ OLLAMA_API_URL=http://localhost:11434
 - `fregate/main.py` — interactive application entrypoint
 - `client.py` — backward-compatible launcher
 
-## ✅ Tests
+## ✅ Development checks
 
 ```bash
-python3 -m unittest tests/test_refactor.py -v
+python3 -m unittest discover -s tests -p 'test*.py' -v
+python3 -m compileall client.py fregate tests
 ```
+
+The GitHub Actions workflow mirrors these checks on every push and pull request.
 
 ## 📄 License
 
