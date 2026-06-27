@@ -1,15 +1,5 @@
-# fregate-refactor
+# ⚠️ MOVED — This repo is archived
 
-> ⚠️ **This project has been archived.**
+**fregate-refactor** has been merged into **[fregate v2.0](https://github.com/m4rv4x/fregate)** — a complete rewrite with multi-provider support (OpenAI, Anthropic, Groq, OpenRouter, Ollama, and any OpenAI-compatible endpoint).
 
-The code has been merged into **[fregate](https://github.com/m4rv4x/fregate)** v2.0 — a full LLM benchmark suite with multi-provider support.
-
-Use fregate instead:
-
-```bash
-git clone https://github.com/m4rv4x/fregate.git
-```
-
-## License
-
-[MIT](LICENSE) © [marvax](https://github.com/m4rv4x)
+👉 [github.com/m4rv4x/fregate](https://github.com/m4rv4x/fregate)
